@@ -1,7 +1,7 @@
 id = "better_hitreg_starling"
 name = "Better hitreg Starling"
 version = "0.1.0"
-description = "A copy of the original better hitreg but rebuild on starling"
+description = "Client-side attack previews with a configurable HUD card and optional local feedback sound."
 authors = ["Levine", "Jass (original BetterHitreg)"]
 license = "Apache-2.0"
 # A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.

@@ -1,0 +1,12 @@
+{
+  "setting.better_hitreg_starling.enabled": "Hit feedback",
+  "setting.better_hitreg_starling.enabled.tooltip": "Enable local-only attack previews. This does not change hit packets or server damage.",
+  "setting.better_hitreg_starling.show_feedback": "Show feedback card",
+  "setting.better_hitreg_starling.show_feedback.tooltip": "Show a brief, centered preview after attacking an entity.",
+  "setting.better_hitreg_starling.instant_sound": "Play instant sound",
+  "setting.better_hitreg_starling.instant_sound.tooltip": "Play a local attack sound before the server responds. It may overlap with the server's own hit sound.",
+  "setting.better_hitreg_starling.sound_volume": "Preview sound volume",
+  "setting.better_hitreg_starling.sound_volume.tooltip": "Volume for the optional local attack sound.",
+  "setting.better_hitreg_starling.accent_color": "Feedback accent",
+  "setting.better_hitreg_starling.accent_color.tooltip": "Choose the accent color used by the feedback card."
+}

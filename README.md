@@ -1,8 +1,11 @@
 # Better hitreg Starling
 
-Better Hitreg Starling is a client-side rebuild of BetterHitreg by Jass. It aims to make combat
-feel more responsive by playing hit feedback as soon as you attack, without waiting for the
-server. Currently in development: features and settings are not finished yet.
+Better Hitreg Starling is a client-side, cosmetic port inspired by BetterHitreg by Jass. It shows
+a brief attack preview immediately when you target an entity, without waiting for the server.
+Previews are not server-confirmed hits and never alter attack packets or damage.
+
+Customize the feedback card and optional instant sound in **Options > Mods**. The sound is off by
+default because it can overlap with the server's hit sound.
 
 Build and check this native mod with `cargo sunrise-mod build` and `cargo sunrise-mod check`.
 
