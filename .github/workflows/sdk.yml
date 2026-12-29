@@ -1,0 +1,19 @@
+name: Get SDK
+on: [push, workflow_dispatch]
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev
+      - run: rustup default 1.99.1 && rustup target add wasm32-unknown-unknown
+      - run: cargo install --locked --git https://github.com/sunrise-org/sunrise --rev 94256510f74e6843754e0a93fd9e4da7e45b1056 cargo-sunrise-mod
+      - shell: bash
+        run: cargo sunrise-mod check 2>&1 | tee build.log
+      - if: always()
+        run: zip -qr sdk.zip .sunrise/sdk/api build.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdk
+          path: sdk.zip
