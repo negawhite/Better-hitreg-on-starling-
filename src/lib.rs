@@ -1,8 +1,8 @@
 //! Client-side, cosmetic hit feedback inspired by BetterHitreg.
 use mod_api::{
-    self, ClientHost, CrosshairTarget, DrawContext, Flow, GuiLayer, GuiLayerDrawEvent,
-    GuiLayerPlacement, Hooks, InteractionKey, InteractionKeyMappingTriggeredEvent,
-    RegisterGuiLayersEvent, Registrar, RegistrationContext, SettingSpec, SoundPlay, SoundSource,
+    self, ClientHost, CrosshairTarget, DrawContext, Flow, GuiLayerPlacement, GuiLayerRegistrar,
+    Hooks, InteractionKey, InteractionKeyMappingTriggeredEvent, Registrar, RegistrationContext,
+    SettingSpec, SoundPlay, SoundSource,
 };
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
@@ -102,35 +102,33 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    fn register_gui_layers(&self, _: &RegistrationContext, event: &mut RegisterGuiLayersEvent<'_>) {
-        event.layers.push(GuiLayer {
-            id: HUD_LAYER.to_owned(),
-            placement: GuiLayerPlacement::Above("minecraft:crosshair".to_owned()),
-        });
-    }
+    fn register_gui_layers(layers: &mut dyn GuiLayerRegistrar) {
+        let _ = layers.register(
+            HUD_LAYER.to_owned(),
+            GuiLayerPlacement::Above("minecraft:crosshair".to_owned()),
+            Box::new(|host, draw| {
+                if !host.setting_bool("enabled").unwrap_or(true)
+                    || !host.setting_bool("show_feedback").unwrap_or(true)
+                    || !HAS_FEEDBACK.load(Ordering::Relaxed)
+                {
+                    return;
+                }
 
-    fn gui_layer_draw(&self, host: &dyn ClientHost, event: &mut GuiLayerDrawEvent<'_>) {
-        if event.layer != HUD_LAYER
-            || !host.setting_bool("enabled").unwrap_or(true)
-            || !host.setting_bool("show_feedback").unwrap_or(true)
-            || !HAS_FEEDBACK.load(Ordering::Relaxed)
-        {
-            return;
-        }
+                let age = host
+                    .millis()
+                    .saturating_sub(LAST_FEEDBACK_MS.load(Ordering::Relaxed));
+                let alpha = feedback_alpha(age);
+                if alpha == 0 {
+                    HAS_FEEDBACK.store(false, Ordering::Relaxed);
+                    return;
+                }
 
-        let age = host
-            .millis()
-            .saturating_sub(LAST_FEEDBACK_MS.load(Ordering::Relaxed));
-        let alpha = feedback_alpha(age);
-        if alpha == 0 {
-            HAS_FEEDBACK.store(false, Ordering::Relaxed);
-            return;
-        }
-
-        draw_feedback_card(
-            event.draw,
-            host.setting_color("accent_color").unwrap_or(0x54E6D0),
-            alpha,
+                draw_feedback_card(
+                    draw,
+                    host.setting_color("accent_color").unwrap_or(0x54E6D0),
+                    alpha,
+                );
+            }),
         );
     }
 }

@@ -7,7 +7,10 @@ Previews are not server-confirmed hits and never alter attack packets or damage.
 Customize the feedback card and optional instant sound in **Options > Mods**. The sound is off by
 default because it can overlap with the server's hit sound.
 
-Build and check this native mod with `cargo sunrise-mod build` and `cargo sunrise-mod check`.
+This mod targets Starling's Sunrise sync 3 API (`40574922ba36e247d4b83073ba3230d9e66ee9fc`).
+Download the `.smod` source package from the repository's **Build mod package** workflow, import it
+into Starling, then compile it with **Options > Mods > Compile**. Native code is compiled by the
+Starling build service for the exact game build.
 
 ## Releases
 

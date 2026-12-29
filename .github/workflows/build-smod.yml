@@ -1,20 +1,19 @@
 name: Build mod package
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev
-      - run: rustup default 1.99.1 && rustup target add wasm32-unknown-unknown
-      - run: cargo install --locked --git https://github.com/sunrise-org/sunrise --rev 94256510f74e6843754e0a93fd9e4da7e45b1056 cargo-sunrise-mod
-      - name: Build native mod package
-        shell: bash
+      - name: Package native mod source
         run: |
-          mv page.toml page.toml.workflow-temp
-          trap 'mv page.toml.workflow-temp page.toml' EXIT
-          cargo sunrise-mod build
+          mkdir -p target/sunrise-mod
+          zip -qr target/sunrise-mod/better_hitreg_starling.smod \
+            sunrise-mod.toml Cargo.toml Cargo.lock LICENSE NOTICE README.md assets data src
+          unzip -t target/sunrise-mod/better_hitreg_starling.smod
       - uses: actions/upload-artifact@v4
         with:
           name: better-hitreg-starling-smod
